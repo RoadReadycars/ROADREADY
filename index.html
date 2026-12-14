@@ -1,57 +1,517 @@
 
-<div class="field full">
-  <label for="collection">Where would you like to collect the vehicle?</label>
-  <select id="collection" required>
-    <option value="">Select airport or collection location</option>
-    <optgroup label="Gauteng">
-      <option>O.R. Tambo International Airport – Johannesburg</option>
-      <option>Lanseria International Airport – Johannesburg</option>
-    </optgroup>
-    <optgroup label="Western Cape">
-      <option>Cape Town International Airport – Cape Town</option>
-      <option>George Airport – George</option>
-    </optgroup>
-    <optgroup label="KwaZulu-Natal">
-      <option>King Shaka International Airport – Durban</option>
-      <option>Margate Airport – Margate</option>
-      <option>Mkuze Airport – Mkuze</option>
-      <option>Pietermaritzburg Airport – Pietermaritzburg</option>
-      <option>Richards Bay Airport – Richards Bay</option>
-    </optgroup>
-    <optgroup label="Limpopo">
-      <option>Polokwane International Airport – Polokwane</option>
-      <option>Eastgate Airport – Hoedspruit</option>
-      <option>Hendrik Van Eck Airport – Phalaborwa</option>
-    </optgroup>
-    <optgroup label="Mpumalanga">
-      <option>Kruger Mpumalanga International Airport – Mbombela</option>
-      <option>Skukuza Airport – Skukuza</option>
-    </optgroup>
-    <optgroup label="Free State">
-      <option>Bram Fischer International Airport – Bloemfontein</option>
-    </optgroup>
-    <optgroup label="Eastern Cape">
-      <option>Chief Dawid Stuurman International Airport – Gqeberha</option>
-      <option>King Phalo Airport – East London</option>
-      <option>K. D. Matanzima Airport – Mthatha</option>
-    </optgroup>
-    <optgroup label="Northern Cape">
-      <option>Kimberley Airport – Kimberley</option>
-      <option>Upington Airport – Upington</option>
-      <option>Sishen Airport – Sishen</option>
-    </optgroup>
-    <optgroup label="North West">
-      <option>George Dick Montshioa Airport – Mahikeng</option>
-    </optgroup>
-    <option value="Other airport">Other airport – type below</option>
-    <option value="Other location">Other meeting location – type below</option>
-  </select>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>ROADREADY | Rent. Drive. Explore.</title>
+<meta name="description" content="ROADREADY vehicle rentals in South Africa. Browse our fleet, request a rental and arrange airport collection or delivery.">
+
+<style>
+:root{
+ --black:#090909;
+ --panel:#151515;
+ --panel2:#202020;
+ --gold:#d4ad59;
+ --gold2:#f0d18a;
+ --white:#fff;
+ --muted:#aaa;
+ --border:#38332a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:var(--black);color:var(--white);
+ font-family:Arial,Helvetica,sans-serif;line-height:1.55
+}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.container{width:min(1180px,92%);margin:auto}
+header{
+ position:sticky;top:0;z-index:20;background:#090909;
+ border-bottom:1px solid var(--border)
+}
+.nav{
+ min-height:72px;display:flex;align-items:center;
+ justify-content:space-between;gap:20px
+}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px}
+.logo span{color:var(--gold)}
+.navlinks{display:flex;gap:22px;font-size:14px}
+.navlinks a:hover{color:var(--gold)}
+.btn{
+ display:inline-block;border:0;border-radius:5px;
+ padding:13px 19px;background:var(--gold);
+ color:#111;font-weight:800;text-align:center
+}
+.btn:hover{background:var(--gold2)}
+.btn-outline{
+ background:transparent;color:var(--gold);
+ border:1px solid var(--gold)
+}
+.hero{
+ min-height:480px;display:flex;align-items:center;
+ background:
+ radial-gradient(ellipse at 80% 35%,#5c4724 0%,#241c10 30%,transparent 65%),
+ linear-gradient(120deg,#080808,#17130c);
+ border-bottom:1px solid #493a20
+}
+.hero-content{padding:85px 0}
+.eyebrow{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:3px}
+.hero h1{font-size:clamp(43px,8vw,78px);line-height:1.02;margin:17px 0}
+.hero h1 span,h2 span{color:var(--gold)}
+.hero p{max-width:620px;color:#ccc;font-size:17px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.hero-stats{display:flex;gap:35px;flex-wrap:wrap;margin-top:42px}
+.hero-stats strong{display:block;color:var(--gold);font-size:21px}
+.hero-stats small{color:var(--muted)}
+section{padding:65px 0}
+.section-heading{margin-bottom:25px}
+h2{font-size:clamp(29px,5vw,40px);margin:7px 0}
+.section-heading p{color:var(--muted);margin:0}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:25px 0}
+.filter{
+ background:#191919;color:#ddd;border:1px solid #49443a;
+ border-radius:30px;padding:9px 15px
+}
+.filter.active{background:var(--gold);color:#111;border-color:var(--gold)}
+.fleet-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:19px}
+.car-card{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:10px;overflow:hidden
+}
+.car-photo{
+ height:205px;background:
+ radial-gradient(ellipse at center,#51432a,#242018 55%,#111 100%);
+ display:flex;align-items:center;justify-content:center;
+ position:relative;overflow:hidden
+}
+.car-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-fallback{
+ width:100%;height:100%;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;text-align:center;
+ color:var(--gold);padding:15px
+}
+.photo-fallback .car-symbol{font-size:48px;line-height:1.2}
+.photo-fallback strong{font-size:17px;margin-top:9px}
+.photo-fallback small{color:#c1b69d;margin-top:4px}
+.car-info{padding:17px}
+.car-category{color:var(--gold);font-size:11px;letter-spacing:1px;text-transform:uppercase}
+.car-info h3{margin:5px 0 10px;font-size:19px}
+.car-price{font-size:25px;font-weight:900;color:var(--gold)}
+.car-price small{font-size:12px;color:#aaa;font-weight:normal}
+.car-deposit{font-size:13px;color:#ccc;margin:7px 0 16px}
+.car-info .btn{width:100%}
+.feature-strip{background:#111;border-block:1px solid var(--border)}
+.feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:25px 0}
+.feature{text-align:center}
+.feature strong{display:block;color:var(--gold)}
+.feature small{color:var(--muted)}
+.booking-layout{display:grid;grid-template-columns:1.4fr .8fr;gap:22px;align-items:start}
+.panel{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:10px;padding:23px
+}
+.panel h3{margin-top:0}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.full{grid-column:1/-1}
+label{font-size:13px;font-weight:bold;color:#eee}
+input,select,textarea{
+ width:100%;min-width:0;background:#0b0b0b;color:#fff;
+ border:1px solid #49443a;border-radius:5px;
+ padding:12px;outline:none
+}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+textarea{min-height:95px;resize:vertical}
+input[type=radio]{width:auto}
+.radio-row{display:flex;gap:12px;flex-wrap:wrap}
+.radio-row label{
+ display:flex;align-items:center;gap:8px;
+ padding:10px;background:#0b0b0b;border:1px solid #444;border-radius:5px
+}
+.hint{font-size:12px;color:var(--muted)}
+.summary{position:sticky;top:90px}
+.summary-row{
+ display:flex;justify-content:space-between;gap:12px;
+ padding:11px 0;border-bottom:1px solid #383838;font-size:14px
+}
+.summary-row strong{text-align:right}
+.total{font-size:20px;color:var(--gold);font-weight:900}
+.notice{
+ background:#292113;border:1px solid #70572c;
+ color:#ead9b5;padding:14px;border-radius:6px;
+ font-size:13px;margin:17px 0
+}
+.reference{
+ border:1px dashed var(--gold);padding:14px;
+ border-radius:7px;background:#0b0b0b;margin-top:16px
+}
+.reference strong{
+ display:block;color:var(--gold);font-size:21px;
+ overflow-wrap:anywhere;margin:6px 0
+}
+.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:8px;padding:20px
+}
+.step-number{color:var(--gold);font-weight:900;font-size:25px}
+.step h3{margin:5px 0}
+.step p{color:var(--muted);font-size:14px}
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.contact-card{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:8px;padding:22px
+}
+.contact-card strong{color:var(--gold)}
+footer{
+ border-top:1px solid var(--border);padding:30px 0;
+ text-align:center;color:var(--muted);font-size:13px
+}
+.mobile-menu{display:none}
+@media(max-width:850px){
+ .fleet-grid{grid-template-columns:repeat(2,1fr)}
+ .booking-layout{grid-template-columns:1fr}
+ .summary{position:static}
+ .feature-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+ .navlinks{display:none}
+ .mobile-menu{display:block}
+ .fleet-grid,.steps-grid,.contact-grid{grid-template-columns:1fr}
+ .form-grid{grid-template-columns:1fr}
+ .full{grid-column:auto}
+ .hero-content{padding:65px 0}
+ section{padding:45px 0}
+ .hero-stats{gap:20px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="container nav">
+  <a class="logo" href="#home">ROAD<span>READY</span></a>
+  <nav class="navlinks">
+   <a href="#home">Home</a>
+   <a href="#fleet">Our Fleet</a>
+   <a href="#booking">Book a Vehicle</a>
+   <a href="#payments">Payments</a>
+   <a href="#contact">Contact</a>
+  </nav>
+  <a class="btn mobile-menu" href="#booking">BOOK NOW</a>
+ </div>
+</header>
+
+<main>
+<div class="hero" id="home">
+ <div class="container hero-content">
+  <div class="eyebrow">SOUTH AFRICAN VEHICLE RENTALS</div>
+  <h1>Rent. Drive.<br><span>Explore.</span></h1>
+  <p>
+   Find a vehicle for your next journey. Browse our fleet,
+   request your rental and arrange collection or delivery
+   at an agreed location.
+  </p>
+  <div class="hero-actions">
+   <a class="btn" href="#fleet">EXPLORE OUR FLEET</a>
+   <a class="btn btn-outline" href="#booking">BOOK YOUR VEHICLE</a>
+  </div>
+  <div class="hero-stats">
+   <div><strong>19</strong><small>Vehicle options</small></div>
+   <div><strong>Nationwide</strong><small>Location enquiries</small></div>
+   <div><strong>24/7</strong><small>Online enquiries</small></div>
+  </div>
+ </div>
 </div>
 
-<div class="field full">
-  <label for="meetingLocation">Other airport or preferred meeting location</label>
-  <input id="meetingLocation"
-         type="text"
-         placeholder="Type airport, town, address or meeting point">
-  <small>Collection and meeting arrangements are subject to confirmation by ROADREADY.</small>
+<div class="feature-strip">
+ <div class="container feature-grid">
+  <div class="feature"><strong>Flexible collection</strong><small>Arrange a meeting point</small></div>
+  <div class="feature"><strong>Airport enquiries</strong><small>Across South Africa</small></div>
+  <div class="feature"><strong>Vehicle choices</strong><small>Cars, SUVs and trailers</small></div>
+  <div class="feature"><strong>WhatsApp support</strong><small>Direct booking enquiries</small></div>
+ </div>
 </div>
+
+<section id="fleet">
+ <div class="container">
+  <div class="section-heading">
+   <div class="eyebrow">FIND YOUR VEHICLE</div>
+   <h2>Explore Our <span>Fleet</span></h2>
+   <p>Choose a vehicle and view its proposed daily rental price and deposit.</p>
+  </div>
+  <div class="filters" id="filters"></div>
+  <div class="fleet-grid" id="fleetGrid"></div>
+  <p class="hint">Prices and deposits are indicative and subject to final confirmation by ROADREADY.</p>
+ </div>
+</section>
+
+<section id="booking" style="background:#101010">
+ <div class="container">
+  <div class="section-heading">
+   <div class="eyebrow">START YOUR JOURNEY</div>
+   <h2>Online Rental <span>Enquiry</span></h2>
+   <p>Complete your details. ROADREADY will contact you to confirm availability.</p>
+  </div>
+
+  <div class="booking-layout">
+   <div class="panel">
+    <form id="bookingForm">
+     <div class="form-grid">
+
+      <div class="field full">
+       <label for="vehicle">Choose your vehicle *</label>
+       <select id="vehicle" required></select>
+      </div>
+
+      <div class="field">
+       <label for="startDate">Collection date *</label>
+       <input type="date" id="startDate" required>
+      </div>
+
+      <div class="field">
+       <label for="endDate">Return date *</label>
+       <input type="date" id="endDate" required>
+      </div>
+
+      <div class="field full">
+       <label>How would you like to receive the vehicle? *</label>
+       <div class="radio-row">
+        <label><input type="radio" name="handover" value="Collection" checked> Collection</label>
+        <label><input type="radio" name="handover" value="Delivery"> Delivery</label>
+       </div>
+      </div>
+
+      <div class="field full" id="collectionWrap">
+       <label for="collection">Choose your collection airport or location *</label>
+       <select id="collection">
+        <option value="">Select an airport or location</option>
+        <optgroup label="Gauteng">
+         <option>O.R. Tambo International Airport - Johannesburg</option>
+         <option>Lanseria International Airport - Johannesburg</option>
+        </optgroup>
+        <optgroup label="Western Cape">
+         <option>Cape Town International Airport - Cape Town</option>
+         <option>George Airport - George</option>
+        </optgroup>
+        <optgroup label="KwaZulu-Natal">
+         <option>King Shaka International Airport - Durban</option>
+         <option>Margate Airport - Margate</option>
+         <option>Mkuze Airport - Mkuze</option>
+         <option>Pietermaritzburg Airport - Pietermaritzburg</option>
+         <option>Richards Bay Airport - Richards Bay</option>
+        </optgroup>
+        <optgroup label="Limpopo">
+         <option>Polokwane International Airport - Polokwane</option>
+         <option>Eastgate Airport - Hoedspruit</option>
+         <option>Hendrik Van Eck Airport - Phalaborwa</option>
+        </optgroup>
+        <optgroup label="Mpumalanga">
+         <option>Kruger Mpumalanga International Airport - Mbombela</option>
+         <option>Skukuza Airport - Skukuza</option>
+        </optgroup>
+        <optgroup label="Free State">
+         <option>Bram Fischer International Airport - Bloemfontein</option>
+        </optgroup>
+        <optgroup label="Eastern Cape">
+         <option>Chief Dawid Stuurman International Airport - Gqeberha</option>
+         <option>King Phalo Airport - East London</option>
+         <option>K.D. Matanzima Airport - Mthatha</option>
+        </optgroup>
+        <optgroup label="Northern Cape">
+         <option>Kimberley Airport - Kimberley</option>
+         <option>Upington Airport - Upington</option>
+         <option>Sishen Airport - Sishen</option>
+        </optgroup>
+        <optgroup label="North West">
+         <option>George Dick Montshioa Airport - Mahikeng</option>
+        </optgroup>
+        <option value="Other airport">Other airport - type below</option>
+        <option value="Other location">Other meeting location - type below</option>
+       </select>
+       <small class="hint">Airport and meeting point arrangements must be confirmed.</small>
+      </div>
+
+      <div class="field full" id="customLocationWrap">
+       <label for="customLocation">Other airport, town or meeting point</label>
+       <input id="customLocation" placeholder="Type the airport, town, address or meeting point">
+      </div>
+
+      <div class="field full" id="deliveryWrap" style="display:none">
+       <label for="deliveryAddress">Delivery address or airport *</label>
+       <input id="deliveryAddress" placeholder="Enter full address, town or airport">
+      </div>
+
+      <div class="field">
+       <label for="customerName">Full name *</label>
+       <input id="customerName" autocomplete="name" required>
+      </div>
+
+      <div class="field">
+       <label for="customerPhone">Cellphone / WhatsApp *</label>
+       <input id="customerPhone" type="tel" placeholder="Your cellphone number" required>
+      </div>
+
+      <div class="field">
+       <label for="licence">Do you have a valid driver's licence? *</label>
+       <select id="licence" required>
+        <option value="">Choose</option>
+        <option>Yes</option>
+        <option>No</option>
+       </select>
+      </div>
+
+      <div class="field">
+       <label for="licenceCode">Licence code</label>
+       <select id="licenceCode">
+        <option value="">Select code</option>
+        <option>Code B / 08</option>
+        <option>Code C1 / 10</option>
+        <option>Code C / 14</option>
+        <option>Other</option>
+        <option>Not applicable</option>
+       </select>
+      </div>
+
+      <div class="field">
+       <label for="experience">How long have you held your licence?</label>
+       <select id="experience">
+        <option value="">Select experience</option>
+        <option>Less than 1 year</option>
+        <option>1 to 2 years</option>
+        <option>3 to 5 years</option>
+        <option>6 to 10 years</option>
+        <option>More than 10 years</option>
+        <option>Not applicable</option>
+       </select>
+      </div>
+
+      <div class="field">
+       <label for="purpose">Purpose of rental</label>
+       <select id="purpose">
+        <option>Personal / leisure</option>
+        <option>Business</option>
+        <option>Family trip</option>
+        <option>Airport transfer</option>
+        <option>Other</option>
+       </select>
+      </div>
+
+      <div class="field full">
+       <label for="notes">Additional information</label>
+       <textarea id="notes" placeholder="Tell us about any special requirements or arrangements."></textarea>
+      </div>
+
+      <div class="field full">
+       <button type="submit" class="btn">GENERATE REFERENCE & SEND ENQUIRY</button>
+       <small class="hint">Your WhatsApp app will open with the enquiry. Press Send to submit it.</small>
+      </div>
+     </div>
+    </form>
+   </div>
+
+   <aside class="panel summary">
+    <h3>Your Rental Estimate</h3>
+    <div class="summary-row"><span>Vehicle</span><strong id="sVehicle">Select vehicle</strong></div>
+    <div class="summary-row"><span>Rental duration</span><strong id="sDays">-</strong></div>
+    <div class="summary-row"><span>Daily price</span><strong id="sRate">-</strong></div>
+    <div class="summary-row"><span>Rental subtotal</span><strong id="sRental">-</strong></div>
+    <div class="summary-row"><span>Refundable deposit</span><strong id="sDeposit">-</strong></div>
+    <div class="summary-row total"><span>Estimated total</span><strong id="sTotal">-</strong></div>
+
+    <div class="notice">
+     The estimated total includes the rental charge and security deposit.
+     Delivery, optional extras and other charges may be quoted separately.
+     The deposit is refundable subject to the rental agreement, inspection
+     and outstanding charges.
+    </div>
+
+    <div class="reference">
+     <small class="hint">YOUR ENQUIRY REFERENCE</small>
+     <strong id="bookingReference">Not generated yet</strong>
+     <small class="hint">Wait for ROADREADY to confirm availability before making payment. Use this reference for your EFT payment.</small>
+    </div>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<section id="payments">
+ <div class="container">
+  <div class="section-heading">
+   <div class="eyebrow">PAYMENT INFORMATION</div>
+   <h2>How <span>Payment Works</span></h2>
+   <p>We confirm availability before sending payment instructions.</p>
+  </div>
+  <div class="steps-grid">
+   <div class="step"><div class="step-number">01</div><h3>Send your enquiry</h3><p>Choose your vehicle, dates and preferred collection or delivery point.</p></div>
+   <div class="step"><div class="step-number">02</div><h3>Receive confirmation</h3><p>ROADREADY checks availability and sends your confirmed quotation and EFT details privately.</p></div>
+   <div class="step"><div class="step-number">03</div><h3>Pay using your reference</h3><p>Make your EFT payment using your unique reference and send proof of payment.</p></div>
+  </div>
+  <div class="notice">
+   <strong>Account holder:</strong> ROADREADY<br>
+   <strong>Bank:</strong> To be confirmed<br>
+   <strong>Account number:</strong> Supplied privately after availability confirmation<br>
+   <strong>Payment reference:</strong> Your unique ROADREADY enquiry reference.<br><br>
+   Do not pay until ROADREADY has confirmed availability and provided official payment instructions.
+   An enquiry is not yet a confirmed reservation. Payment must be verified before confirmation.
+  </div>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="container">
+  <div class="section-heading">
+   <div class="eyebrow">WE ARE HERE TO HELP</div>
+   <h2>Contact <span>ROADREADY</span></h2>
+   <p>Contact us about availability, quotations, collection and delivery arrangements.</p>
+  </div>
+  <div class="contact-grid">
+   <div class="contact-card">
+    <strong>WHATSAPP</strong>
+    <p>060 455 1741</p>
+    <a class="btn" href="https://wa.me/27604551741">CHAT WITH US</a>
+   </div>
+   <div class="contact-card">
+    <strong>EMAIL</strong>
+    <p>roadready5421@gmail.com</p>
+    <a href="mailto:roadready5421@gmail.com">Send an email</a>
+   </div>
+   <div class="contact-card">
+    <strong>SERVICE AREA</strong>
+    <p>South Africa</p>
+    <p class="hint">Collection and delivery locations are subject to arrangement and confirmation.</p>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="container">
+  <div class="logo">ROAD<span>READY</span></div>
+  <p>RENT. DRIVE. EXPLORE.</p>
+  <p>© <span id="year"></span> ROADREADY. All rights reserved.</p>
+ </div>
+</footer>
+
+<script>
+const WHATSAPP_NUMBER = "27604551741";
+
+const vehicles = [
+ {name:"Toyota Starlet",category:"Economy Cars",price:600,deposit:5000,image:"toyota-starlet.jpg"},
+ {name:"Volkswagen Polo Vivo",category:"Economy Cars",price:650,deposit:5000,image:"volkswagen-polo-vivo.jpg"},
+ {name:"Suzuki Swift",category:"Economy Cars",price:550,deposit:5000,image:"suzuki-swift.jpg"},
+ {name:"Toyota Corolla",category:"Family Cars",price:700,deposit:5000,image:"toyota-corolla.jpg"},
+ {name:"Toyota Corolla Cross",category:"SUVs",price:1000,deposit:5000,image:"toyota-corolla-cross.jpg"},
+ {name:"Hyundai Creta",category:"SUVs",price:950,deposit:5000,image:"hyundai-creta.jpg"},
+ {name:"Suzuki Ertiga",category:"7-Seaters",price:850,deposit:5000,image:"suzuki-ertiga.jpg"},
+ {name:"Toyota Rumion",category:"7-Seaters",price:900,deposit:5000,image:"toyota-rumion.jpg"},
+ {name:"Toyota Avanza",category:"7-Seaters",price:950,deposit:5000,image:"toyota-avanza.jpg"},
+ {name:"Mitsubishi Xpander",category:"7-Seaters",price:1100,deposit:5000,image:"mitsubishi-xpander.jpg"},
+ {nam
